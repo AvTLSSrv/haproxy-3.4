@@ -249,7 +249,8 @@ static inline void task_drop_running(struct task *t, unsigned int f)
 
 	while (1) {
 		new_state = state | f;
-		if (new_state & TASK_WOKEN_ANY)
+		/* a killed task is queued so that the scheduler frees it */
+		if (new_state & (TASK_WOKEN_ANY | TASK_KILLED))
 			new_state |= TASK_QUEUED;
 
 		if (_HA_ATOMIC_CAS(&t->state, &state, new_state & ~TASK_RUNNING))
