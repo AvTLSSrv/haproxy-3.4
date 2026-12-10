@@ -654,7 +654,7 @@ static inline void task_destroy(struct task *t)
 	if (!t)
 		return;
 
-	if (t->tid != tid) {
+	if (t->tid != tid && t != th_ctx->current) {
 		task_kill(t);
 		return;
 	}
